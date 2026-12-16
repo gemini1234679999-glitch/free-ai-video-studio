@@ -1,35 +1,34 @@
-
 const topicInput = document.getElementById("topic");
 const formatInput = document.getElementById("format");
 const countInput = document.getElementById("count");
-const generateBtn = document.querySelector(".generate");
+const generateBtn = document.querySelector("#generate");
 const result = document.getElementById("result");
 const resultTitle = document.getElementById("resultTitle");
 const summary = document.getElementById("summary");
 const scenesContainer = document.getElementById("scenes");
-const copyBtn = document.getElementById("copyAll");
+const copyBtn = document.getElementById("copyBtn");
 
 let allPrompts = [];
 
-generateBtn.addEventListener("click", () => {
-  const topic = topicInput.value.trim();
+generateBtn?.addEventListener("click", () => {
+  const topic = topicInput?.value.trim() || "";
 
   if (!topic) {
     alert("Please enter your video topic!");
-    topicInput.focus();
+    topicInput?.focus();
     return;
   }
 
-  const total = Number(countInput.value) || 10;
-
+  const total = Number(countInput?.value) || 10;
   allPrompts = [];
 
-  result.hidden = false;
-  resultTitle.textContent = topic;
-  summary.textContent =
-    `A cinematic video about ${topic}, with Hindi narration and ${total} scenes.`;
+  if (result) result.hidden = false;
+  if (resultTitle) resultTitle.textContent = topic;
+  if (summary) {
+    summary.textContent = `A cinematic video about ${topic}, with Hindi narration and ${total} scenes.`;
+  }
 
-  scenesContainer.innerHTML = "";
+  if (scenesContainer) scenesContainer.innerHTML = "";
 
   const sceneTypes = [
     "Establishing wide shot",
@@ -48,16 +47,12 @@ generateBtn.addEventListener("click", () => {
     const scene = i + 1;
     const description = sceneTypes[i % sceneTypes.length];
 
-    const prompt =
-      `Create a photorealistic cinematic video scene about ${topic}. ` +
-      `${description}. Professional lighting, realistic details, ` +
-      `smooth camera movement, high visual quality. Scene ${scene}.`;
+    const prompt = `Create a photorealistic cinematic video scene about ${topic} (${description}). Professional lighting, realistic details, smooth camera movement, high visual quality. Scene ${scene}.`;
 
-    const narration =
-      `${topic}. Is scene mein hum iske ek important pehlu ko samjhenge.`;
+    const narration = `${topic}. Is scene mein hum ek important pehlu ko samjhenge.`;
 
     allPrompts.push(
-      `SCENE ${scene}\nVisual Prompt: ${prompt}\nHindi Narration: ${narration}`
+      `Scene ${scene}\nVisual Prompt: ${prompt}\nHindi Narration: ${narration}`
     );
 
     const card = document.createElement("div");
@@ -73,10 +68,10 @@ generateBtn.addEventListener("click", () => {
     voice.textContent = `Hindi Voiceover: ${narration}`;
 
     card.append(heading, visual, voice);
-    scenesContainer.appendChild(card);
+    scenesContainer?.appendChild(card);
   }
 
-  result.scrollIntoView({ behavior: "smooth" });
+  result?.scrollIntoView({ behavior: "smooth" });
 });
 
 copyBtn?.addEventListener("click", async () => {

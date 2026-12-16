@@ -1,0 +1,89 @@
+
+const topicInput = document.getElementById("topic");
+const formatInput = document.getElementById("format");
+const countInput = document.getElementById("count");
+const generateBtn = document.querySelector(".generate");
+const result = document.getElementById("result");
+const resultTitle = document.getElementById("resultTitle");
+const summary = document.getElementById("summary");
+const scenesContainer = document.getElementById("scenes");
+const copyBtn = document.getElementById("copyAll");
+
+let allPrompts = [];
+
+generateBtn.addEventListener("click", () => {
+  const topic = topicInput.value.trim();
+
+  if (!topic) {
+    alert("Please enter your video topic!");
+    topicInput.focus();
+    return;
+  }
+
+  const total = Number(countInput.value) || 10;
+
+  allPrompts = [];
+
+  result.hidden = false;
+  resultTitle.textContent = topic;
+  summary.textContent =
+    `A cinematic video about ${topic}, with Hindi narration and ${total} scenes.`;
+
+  scenesContainer.innerHTML = "";
+
+  const sceneTypes = [
+    "Establishing wide shot",
+    "Close-up cinematic shot",
+    "Detailed process shot",
+    "Slow motion shot",
+    "Dynamic camera movement",
+    "Professional documentary shot",
+    "Atmospheric cinematic shot",
+    "Detailed visual sequence",
+    "Dramatic transition shot",
+    "Final cinematic reveal"
+  ];
+
+  for (let i = 0; i < total; i++) {
+    const scene = i + 1;
+    const description = sceneTypes[i % sceneTypes.length];
+
+    const prompt =
+      `Create a photorealistic cinematic video scene about ${topic}. ` +
+      `${description}. Professional lighting, realistic details, ` +
+      `smooth camera movement, high visual quality. Scene ${scene}.`;
+
+    const narration =
+      `${topic}. Is scene mein hum iske ek important pehlu ko samjhenge.`;
+
+    allPrompts.push(
+      `SCENE ${scene}\nVisual Prompt: ${prompt}\nHindi Narration: ${narration}`
+    );
+
+    const card = document.createElement("div");
+    card.className = "scene-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = `Scene ${scene}`;
+
+    const visual = document.createElement("p");
+    visual.textContent = prompt;
+
+    const voice = document.createElement("p");
+    voice.textContent = `Hindi Voiceover: ${narration}`;
+
+    card.append(heading, visual, voice);
+    scenesContainer.appendChild(card);
+  }
+
+  result.scrollIntoView({ behavior: "smooth" });
+});
+
+copyBtn?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(allPrompts.join("\n\n"));
+    alert("All prompts copied successfully!");
+  } catch {
+    alert("Copy failed. Please try again.");
+  }
+});

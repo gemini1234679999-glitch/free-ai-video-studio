@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10131c"><title>Free AI Video Studio</title></head>
+<body><div id="app">
+<header><div class="brand"><span class="mark">✦</span><div><b>Free AI Video Studio</b><small>Prompt to cinematic Shorts workflow</small></div></div><span class="pill">BETA · FREE</span></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR CREATIVE WORKSHOP</div><h1>Ek idea se<br><em>poora video plan.</em></h1><p>Topic likho. Scenes, Hindi narration aur cinematic prompts pao.</p></section>
+<section class="panel">
+<label for="topic">Video ka topic</label><textarea id="topic" rows="2" placeholder="Jaise: Ek motorcycle factory mein kaise banti hai?"></textarea>
+<div class="controls"><div><label>Video format</label><select id="format"><option value="shorts">YouTube Shorts · 9:16 · 60 sec</option><option value="long">Long video · 16:9 · 3 min</option></select></div><div><label>Scenes</label><select id="count"><option>10</option><option>8</option><option>6</option><option>12</option></select></div></div>
+<button id="generate" class="primary">✦ Generate my video plan</button>
+<div class="hint">This starter creates a complete storyboard and prompts. Actual AI video clips require a separate video-generation service or local model.</div>
+</section>
+<section id="result" hidden>
+<div class="result-head"><div><div class="eyebrow">YOUR STORYBOARD</div><h2 id="resultTitle">Video plan</h2></div><button id="copyAll" class="secondary">Copy all prompts</button></div>
+<div class="summary" id="summary"></div>
+<div id="scenes" class="scenes"></div>
+<div class="export-panel"><h3>Next step: visuals se video banao</h3><p>Har scene ka prompt copy karke kisi free-tier image/video tool mein visual banao. Phir clips ko mobile video editor mein order se jodo, voiceover aur subtitles add karo.</p><div class="links"><a href="https://runwayml.com/" target="_blank" rel="noreferrer">Runway</a><a href="https://pika.art/" target="_blank" rel="noreferrer">Pika</a><a href="https://www.capcut.com/" target="_blank" rel="noreferrer">CapCut</a></div><small>Availability, free credits, watermark aur export limits provider ke hisaab se badal sakte hain.</small></div>
+</section>
+</main><footer>Free AI Video Studio · A planning tool, not a bundled video-generation model.</footer>
+</div><script type="module" src="./main.js"></script></body></html>
